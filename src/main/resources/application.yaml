@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: vault-ssl-bundle-cycle-repro
+  config:
+    # No running Vault is needed: the import is optional and fail-fast is off.
+    import: optional:vault://
+  cloud:
+    vault:
+      enabled: true
+      fail-fast: false
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: dummy-token
+      config.lifecycle.enabled: false
+      session.lifecycle.enabled: false
+
+management:
+  # Configuring an OTLP tracing endpoint creates otlpTracingConnectionDetails -> SslBundles, which closes the cycle.
+  # No running collector is needed.
+  opentelemetry.tracing.export.otlp:
+    endpoint: http://localhost:4318/v1/traces
+  otlp.metrics.export.enabled: false
+  health.vault.enabled: false

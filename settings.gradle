@@ -1,0 +1,26 @@
+// By default, dependencies resolve from Maven Central / Gradle Plugin Portal.
+// Behind a corporate proxy, pass a mirror: ./gradlew test -PmirrorRepoUrl=https://my.artifactory/repo
+pluginManagement {
+    def mirror = providers.gradleProperty('mirrorRepoUrl').orNull
+    repositories {
+        if (mirror) {
+            maven { url = uri(mirror) }
+        } else {
+            gradlePluginPortal()
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    def mirror = providers.gradleProperty('mirrorRepoUrl').orNull
+    repositories {
+        if (mirror) {
+            maven { url = uri(mirror) }
+        } else {
+            mavenCentral()
+        }
+    }
+}
+
+rootProject.name = 'vault-ssl-bundle-bean-cycle'
+
